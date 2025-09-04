@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Slideshow Flask</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}?v={{ v }}">
+</head>
+<body>
+  <div id="app">
+    <div id="status">Carregando…</div>
+
+    <div id="stage" class="stage"></div>
+
+    <!-- Fullscreen exige gesto do usuário -->
+    <button id="goFullscreen" class="overlay-btn" aria-label="Ativar tela cheia">
+      Clique ou toque para Tela Cheia
+    </button>
+
+    <div class="controls">
+      <label>Duração (s):
+        <input id="duration" type="number" min="1" value="8" />
+      </label>
+      <label>Vídeo (s):
+        <input id="videoDuration" type="number" min="1" value="15" />
+      </label>
+      <label>Ajuste:
+        <select id="fitMode">
+          <option value="contain" selected>Sem cortes (contain)</option>
+          <option value="cover">Preencher tudo (cover)</option>
+        </select>
+      </label>
+      <button id="prev">◀︎</button>
+      <button id="playPause">Pausar</button>
+      <button id="next">▶︎</button>
+      <span id="count"></span>
+    </div>
+  </div>
+
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script type="module" src="{{ url_for('static', filename='client.js') }}?v={{ v }}"></script>
+</body>
+</html>

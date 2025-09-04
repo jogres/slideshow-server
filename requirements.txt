@@ -1,0 +1,5 @@
+flask
+flask-socketio
+watchdog
+pillow
+eventlet  # opcional (Gunicorn com --worker-class eventlet)
